@@ -2,7 +2,7 @@
 
 A local-first family calendar and chore command center built from the Hearthboard Stitch design system, designed to run on a Mini PC (Windows/Linux) or Mac Mini and sync live across kitchen tablets and phones on your home Wi-Fi.
 
-> **Vibe Coded App** — UI designed with **Google Stitch** and vibe-coded in **OpenCode** using **GLM-5.4** (`opencode-go/glm-5.4`).
+> **Vibe Coded App** — UI designed with **Google Stitch** and vibe-coded in **OpenCode** using **Gemini Argon 4** (`opencode-go/geminiargon4`).
 
 ## Features
 - **Interactive Family Calendar** with Month & Week views, color-coded member filters, and live midnight rollover.
