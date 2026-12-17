@@ -1,0 +1,1016 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hearthboard — Morales Family Kitchen Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'member-elena': '#B84A27',
+        'member-elena-bg': '#FBEAE3',
+        'member-elena-text': '#7A2B12',
+        'member-david': '#1D4ED8',
+        'member-david-bg': '#E8F0FE',
+        'member-david-text': '#1E3A8A',
+        'member-mateo': '#15803D',
+        'member-mateo-bg': '#E6F6EC',
+        'member-mateo-text': '#14532D',
+        'member-sofia': '#B45309',
+        'member-sofia-bg': '#FEF3C7',
+        'member-sofia-text': '#78350F',
+        'success': '#15803D',
+        'success-bg': '#E6F6EC',
+        'warning': '#B45309',
+        'warning-bg': '#FEF3C7',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#231914',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#EAD6CD',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FEEAE1',
+        'light-surface-container-high': '#F8E4DB',
+        'light-surface-container-highest': '#F2DFD6',
+        'light-on-surface': '#231914',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#3A2E28',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1B110C',
+        'dark-on-background': '#F2DFD6',
+        'dark-surface': '#1B110C',
+        'dark-surface-dim': '#1B110C',
+        'dark-surface-bright': '#433731',
+        'dark-surface-container-lowest': '#150C08',
+        'dark-surface-container-low': '#231914',
+        'dark-surface-container': '#281D18',
+        'dark-surface-container-high': '#332822',
+        'dark-surface-container-highest': '#3E322C',
+        'dark-on-surface': '#F2DFD6',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#F2DFD6',
+        'dark-inverse-on-surface': '#3A2E28',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col max-w-[1280px] mx-auto px-gutter-lg py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Household Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home_work</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Morales Family Board</h1>
+          <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Thursday, Dec 17, 2026 · Kitchen Tablet</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Parent Mode Status / Lock Toggle -->
+        <button id="parent-mode-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span id="parent-mode-icon" class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">lock</span>
+          <span id="parent-mode-label" data-design-text-token="label-lg">Parent Mode: Locked</span>
+        </button>
+
+        <!-- Assign Task Button (Parent Admin) -->
+        <button id="open-task-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_task</span>
+          <span data-design-text-token="label-lg">Assign Task</span>
+        </button>
+
+        <!-- Add Event Button (Parent Admin) -->
+        <button id="open-event-modal-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">event</span>
+          <span data-design-text-token="label-lg">Add Event</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Dashboard Grid: Left 60% Calendar, Right 40% Day Detail & Chores -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start flex-1">
+
+      <!-- Left Column (7/12): Interactive Family Calendar -->
+      <section aria-label="Family Calendar" data-component-id="card-calendar" data-component-type="card" data-component-variant="outlined" class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Member Filter Bar at Top of Calendar -->
+        <div class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider">Filter by Family Member</span>
+            <span id="active-filter-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Showing all events &amp; chores</span>
+          </div>
+          <div id="member-filter-bar" class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter calendar by family member">
+            <!-- Populated by script -->
+          </div>
+        </div>
+
+        <!-- Calendar Month/Week Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="calendar-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">December 2026</h2>
+            <div class="flex items-center gap-1 ml-2">
+              <button id="cal-prev-btn" type="button" aria-label="Previous period" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <button id="cal-today-btn" type="button" class="px-3 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-sm">Today</span>
+              </button>
+              <button id="cal-next-btn" type="button" aria-label="Next period" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Month / Week View Toggle -->
+          <div class="inline-flex rounded bg-light-surface-container-low p-1 border border-light-outline-variant" role="tablist" aria-label="Calendar view mode">
+            <button id="view-month-btn" type="button" role="tab" aria-selected="true" class="px-3 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span data-design-text-token="label-sm">Month</span>
+            </button>
+            <button id="view-week-btn" type="button" role="tab" aria-selected="false" class="px-3 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-sm">Week</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Day-of-week Header -->
+        <div class="grid grid-cols-7 gap-gutter-xs text-center">
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Sun</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Mon</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Tue</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Wed</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Thu</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Fri</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant py-1">Sat</div>
+        </div>
+
+        <!-- Calendar Grid Container -->
+        <div id="calendar-grid" class="grid grid-cols-7 gap-gutter-xs">
+          <!-- Populated by script -->
+        </div>
+
+        <!-- Color Legend -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-full bg-light-secondary" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Family Event</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-sm bg-member-elena" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Elena</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-sm bg-member-david" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">David</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-sm bg-member-mateo" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Mateo</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant">
+              <span class="w-2.5 h-2.5 rounded-sm bg-member-sofia" aria-hidden="true"></span>
+              <span data-design-text-token="label-sm">Sofia</span>
+            </span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tap any day to inspect</span>
+        </div>
+      </section>
+
+      <!-- Right Column (5/12): Selected Day Agenda + Family Chores Due -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
+        <!-- Selected Day Panel -->
+        <section aria-label="Selected Day Schedule" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary uppercase tracking-wider">Selected Day</span>
+              <h2 id="selected-day-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Thursday, Dec 17</h2>
+            </div>
+            <span id="selected-day-count" data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant tabular-nums">4 items</span>
+          </header>
+
+          <div id="selected-day-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+        <!-- Chores & Due Status Panel -->
+        <section aria-label="Family Chores" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Chores &amp; Due Tasks</h2>
+              <p id="chores-summary-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap a checkbox to mark done</p>
+            </div>
+            <span id="chores-due-badge" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-warning-bg text-member-sofia-text tabular-nums">3 due</span>
+          </header>
+
+          <div id="chores-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by script -->
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Parent PIN Gate Modal -->
+  <dialog id="pin-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="pin-modal-title" aria-describedby="pin-modal-desc" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-light-on-surface shadow-xl backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 id="pin-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Parent Admin Access</h2>
+        <p id="pin-modal-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Only parents can assign chores or add family calendar events.</p>
+      </div>
+      <button type="button" data-close-modal="pin-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="pin-form" class="flex flex-col gap-gutter-md">
+      <div>
+        <label for="pin-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1.5">Enter 4-digit Parent PIN</label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="4" placeholder="••••" class="w-full px-3.5 py-2.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-headline-md tracking-widest text-center focus:border-light-primary focus:ring-light-primary">
+        <p id="pin-error" class="hidden mt-1.5 font-label text-label-sm text-light-error">Incorrect PIN. Try 1234 for this demo.</p>
+        <p data-design-text-token="label-sm" class="mt-1.5 font-label text-label-sm text-light-on-surface-variant">Demo Parent PIN: <span class="font-mono text-light-on-surface">1234</span></p>
+      </div>
+
+      <footer class="flex items-center justify-between gap-2 pt-3 border-t border-light-outline-variant">
+        <button id="demo-pin-fill-btn" type="button" class="px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+          <span data-design-text-token="label-sm">Use Demo PIN</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" data-close-modal="pin-modal" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+            <span data-design-text-token="label-lg">Unlock</span>
+          </button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Assign Task Modal (Parent Admin) -->
+  <dialog id="task-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="task-modal-title" class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-light-on-surface shadow-xl backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 id="task-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Assign New Task</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Keep it simple: pick who it&#39;s for and when it&#39;s due.</p>
+      </div>
+      <button type="button" data-close-modal="task-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="task-form" class="flex flex-col gap-gutter-md">
+      <div>
+        <label for="task-title-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Task name</label>
+        <input id="task-title-input" type="text" required placeholder="e.g., Fold clean laundry" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="task-member-select" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Assign to</label>
+          <select id="task-member-select" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            <option value="mateo">Mateo</option>
+            <option value="sofia">Sofia</option>
+            <option value="elena">Elena</option>
+            <option value="david">David</option>
+          </select>
+        </div>
+        <div>
+          <label for="task-date-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Due date</label>
+          <input id="task-date-input" type="date" required value="2026-12-17" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="task-modal" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Assign Task</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Add Calendar Event Modal (Parent Admin) -->
+  <dialog id="event-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="event-modal-title" class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-6 text-light-on-surface shadow-xl backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-4 mb-4">
+      <div>
+        <h2 id="event-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Add Family Event</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Share games, reunions, or appointments with the whole house.</p>
+      </div>
+      <button type="button" data-close-modal="event-modal" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <form id="event-form" class="flex flex-col gap-gutter-md">
+      <div>
+        <label for="event-title-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Event title</label>
+        <input id="event-title-input" type="text" required placeholder="e.g., Kids Winter Reunion" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="event-date-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Date</label>
+          <input id="event-date-input" type="date" required value="2026-12-19" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+        <div>
+          <label for="event-time-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Time</label>
+          <input id="event-time-input" type="text" value="10:00 AM" placeholder="4:30 PM" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <div>
+          <label for="event-member-select" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Who</label>
+          <select id="event-member-select" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+            <option value="family">All Family</option>
+            <option value="mateo">Mateo</option>
+            <option value="sofia">Sofia</option>
+            <option value="elena">Elena</option>
+            <option value="david">David</option>
+          </select>
+        </div>
+        <div>
+          <label for="event-note-input" data-design-text-token="label-lg" class="block font-label text-label-lg text-light-on-surface mb-1">Location / Note</label>
+          <input id="event-note-input" type="text" placeholder="e.g., Oakwood Field" class="w-full px-3 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-light-primary">
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-2 pt-3 border-t border-light-outline-variant">
+        <button type="button" data-close-modal="event-modal" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">Add Event</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const TODAY_STR = "2026-12-17";
+
+      const MEMBERS = {
+        elena: { id: "elena", name: "Elena", role: "Parent", dotClass: "bg-member-elena", bgClass: "bg-member-elena-bg", textClass: "text-member-elena-text" },
+        david: { id: "david", name: "David", role: "Parent", dotClass: "bg-member-david", bgClass: "bg-member-david-bg", textClass: "text-member-david-text" },
+        mateo: { id: "mateo", name: "Mateo", role: "Kid", dotClass: "bg-member-mateo", bgClass: "bg-member-mateo-bg", textClass: "text-member-mateo-text" },
+        sofia: { id: "sofia", name: "Sofia", role: "Kid", dotClass: "bg-member-sofia", bgClass: "bg-member-sofia-bg", textClass: "text-member-sofia-text" },
+        family: { id: "family", name: "All Family", role: "Shared", dotClass: "bg-light-secondary", bgClass: "bg-light-secondary-container", textClass: "text-light-on-secondary-container" }
+      };
+
+      const state = {
+        selectedMember: "all",
+        selectedDate: TODAY_STR,
+        calendarView: "month", // "month" | "week"
+        currentYear: 2026,
+        currentMonth: 11, // 0-indexed: 11 = December
+        weekAnchor: "2026-12-17",
+        parentUnlocked: false,
+        pendingAction: null, // "task" | "event" | null
+        tasks: [
+          { id: "t1", title: "Take out recycling bins", member: "david", dueDate: "2026-12-16", completed: false },
+          { id: "t2", title: "Unload dishwasher before dinner", member: "mateo", dueDate: "2026-12-17", completed: false },
+          { id: "t3", title: "Practice piano (20 mins)", member: "sofia", dueDate: "2026-12-17", completed: false },
+          { id: "t4", title: "Sign Mateo's field trip slip", member: "elena", dueDate: "2026-12-17", completed: true },
+          { id: "t5", title: "Pack soccer bag & water bottle", member: "mateo", dueDate: "2026-12-18", completed: false },
+          { id: "t6", title: "Tidy playroom & bookshelves", member: "sofia", dueDate: "2026-12-19", completed: false }
+        ],
+        events: [
+          { id: "e1", title: "Mateo's Soccer Practice", date: "2026-12-17", time: "4:30 PM", member: "mateo", note: "Oakwood Field #2" },
+          { id: "e2", title: "Family Taco Night", date: "2026-12-17", time: "6:30 PM", member: "family", note: "Kitchen" },
+          { id: "e3", title: "Sofia's Winter Piano Recital", date: "2026-12-18", time: "5:00 PM", member: "sofia", note: "Lincoln Community Hall" },
+          { id: "e4", title: "Kids Holiday Reunion", date: "2026-12-19", time: "11:00 AM", member: "family", note: "Grandma Rosa's House" },
+          { id: "e5", title: "Morales vs. Tigers Soccer Game", date: "2026-12-19", time: "2:30 PM", member: "mateo", note: "Main Turf Field" },
+          { id: "e6", title: "Grocery & Meal Prep", date: "2026-12-20", time: "10:00 AM", member: "elena", note: "Trader Joe's" },
+          { id: "e7", title: "Dentist Checkup", date: "2026-12-22", time: "3:15 PM", member: "david", note: "Downtown Dental" }
+        ]
+      };
+
+      const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      function parseDateStr(str) {
+        const [y, m, d] = str.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      function formatDateStr(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatReadableDate(str) {
+        const d = parseDateStr(str);
+        return `${WEEKDAY_NAMES[d.getDay()]}, ${SHORT_MONTHS[d.getMonth()]} ${d.getDate()}`;
+      }
+
+      function matchesFilter(itemMember) {
+        if (state.selectedMember === "all") return true;
+        return itemMember === state.selectedMember || itemMember === "family";
+      }
+
+      function getItemsForDate(dateStr) {
+        const dayEvents = state.events.filter(e => e.date === dateStr && matchesFilter(e.member));
+        const dayTasks = state.tasks.filter(t => t.dueDate === dateStr && (state.selectedMember === "all" || t.member === state.selectedMember));
+        return { dayEvents, dayTasks };
+      }
+
+      function getDueBadge(task) {
+        if (task.completed) {
+          return { label: "Completed", classes: "bg-success-bg text-member-mateo-text" };
+        }
+        if (task.dueDate < TODAY_STR) {
+          return { label: "Overdue", classes: "bg-light-error-container text-light-on-error-container" };
+        }
+        if (task.dueDate === TODAY_STR) {
+          return { label: "Due Today", classes: "bg-warning-bg text-member-sofia-text" };
+        }
+        const d = parseDateStr(task.dueDate);
+        return { label: `Due ${SHORT_MONTHS[d.getMonth()]} ${d.getDate()}`, classes: "bg-light-surface-container text-light-on-surface-variant" };
+      }
+
+      function renderMemberFilters() {
+        const bar = document.getElementById("member-filter-bar");
+        const summary = document.getElementById("active-filter-summary");
+        const options = [
+          { id: "all", name: "All Family", dotClass: null },
+          MEMBERS.elena,
+          MEMBERS.david,
+          MEMBERS.mateo,
+          MEMBERS.sofia
+        ];
+
+        bar.innerHTML = options.map(opt => {
+          const isSelected = state.selectedMember === opt.id;
+          const activeCls = isSelected
+            ? "bg-light-inverse-surface text-light-inverse-on-surface border-light-inverse-surface"
+            : "bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:bg-light-surface-container-low";
+          const dotHtml = opt.dotClass
+            ? `<span class="w-2.5 h-2.5 rounded-full ${opt.dotClass}" aria-hidden="true"></span>`
+            : "";
+          return `
+            <button
+              type="button"
+              data-member-filter="${opt.id}"
+              data-component-id="chip-member"
+              data-component-type="chip"
+              data-component-variant="filter"
+              aria-pressed="${isSelected}"
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border font-label text-label-lg transition-colors duration-state-change ease-state-change ${activeCls}"
+            >
+              ${dotHtml}
+              <span data-design-text-token="label-lg">${opt.name}</span>
+            </button>
+          `;
+        }).join("");
+
+        summary.textContent = state.selectedMember === "all"
+          ? "Showing all events & chores"
+          : `Filtered: ${MEMBERS[state.selectedMember].name}`;
+
+        bar.querySelectorAll("[data-member-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedMember = btn.getAttribute("data-member-filter");
+            renderAll();
+          });
+        });
+      }
+
+      function renderCalendar() {
+        const grid = document.getElementById("calendar-grid");
+        const heading = document.getElementById("calendar-heading");
+        const monthBtn = document.getElementById("view-month-btn");
+        const weekBtn = document.getElementById("view-week-btn");
+
+        if (state.calendarView === "month") {
+          monthBtn.className = "px-3 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant";
+          monthBtn.setAttribute("aria-selected", "true");
+          weekBtn.className = "px-3 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface";
+          weekBtn.setAttribute("aria-selected", "false");
+
+          heading.textContent = `${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`;
+
+          const firstDay = new Date(state.currentYear, state.currentMonth, 1);
+          const startOffset = firstDay.getDay();
+          const gridStart = new Date(state.currentYear, state.currentMonth, 1 - startOffset);
+
+          const cells = [];
+          for (let i = 0; i < 35; i++) {
+            const cellDate = new Date(gridStart.getFullYear(), gridStart.getMonth(), gridStart.getDate() + i);
+            const dateStr = formatDateStr(cellDate);
+            const inMonth = cellDate.getMonth() === state.currentMonth;
+            const isToday = dateStr === TODAY_STR;
+            const isSelected = dateStr === state.selectedDate;
+            const { dayEvents, dayTasks } = getItemsForDate(dateStr);
+
+            let containerCls = "min-h-[82px] p-2 rounded border text-left flex flex-col justify-between transition-colors duration-state-change ease-state-change ";
+            if (isSelected) {
+              containerCls += "bg-light-surface-container-low border-light-primary ring-1 ring-light-primary";
+            } else if (inMonth) {
+              containerCls += "bg-light-surface-container-lowest border-light-outline-variant hover:bg-light-surface-container-low";
+            } else {
+              containerCls += "bg-light-surface-container-low border-light-outline-variant/60 hover:bg-light-surface-container";
+            }
+
+            const numCls = isToday
+              ? "inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums"
+              : (inMonth ? "font-mono text-mono-md text-light-on-surface tabular-nums" : "font-mono text-mono-md text-light-on-surface-variant tabular-nums");
+
+            const eventDots = dayEvents.map(ev => {
+              const m = MEMBERS[ev.member] || MEMBERS.family;
+              return `<span class="w-2.5 h-2.5 rounded-full ${m.dotClass}" title="${ev.title}"></span>`;
+            });
+            const taskDots = dayTasks.map(tk => {
+              const m = MEMBERS[tk.member];
+              return `<span class="w-2.5 h-2.5 rounded-sm ${m.dotClass}" title="${tk.title}"></span>`;
+            });
+            const allDots = [...eventDots, ...taskDots];
+            const visibleDots = allDots.slice(0, 5).join("");
+            const extraCount = allDots.length > 5 ? `<span class="font-mono text-label-sm text-light-on-surface-variant">+${allDots.length - 5}</span>` : "";
+
+            const firstPreview = dayEvents[0]
+              ? `<span class="text-label-sm font-label truncate ${(MEMBERS[dayEvents[0].member] || MEMBERS.family).textClass}">${dayEvents[0].title}</span>`
+              : (dayTasks[0] ? `<span class="text-label-sm font-label truncate ${MEMBERS[dayTasks[0].member].textClass}">${dayTasks[0].title}</span>` : "");
+
+            cells.push(`
+              <button type="button" data-cal-day="${dateStr}" class="${containerCls}">
+                <div class="flex items-center justify-between w-full">
+                  <span class="${numCls}">${cellDate.getDate()}</span>
+                </div>
+                <div class="flex flex-col gap-1 w-full mt-1">
+                  ${firstPreview}
+                  <div class="flex flex-wrap items-center gap-1 min-h-[12px]">
+                    ${visibleDots}${extraCount}
+                  </div>
+                </div>
+              </button>
+            `);
+          }
+          grid.innerHTML = cells.join("");
+        } else {
+          // Week view
+          weekBtn.className = "px-3 py-1 rounded-sm font-label text-label-sm bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant";
+          weekBtn.setAttribute("aria-selected", "true");
+          monthBtn.className = "px-3 py-1 rounded-sm font-label text-label-sm text-light-on-surface-variant hover:text-light-on-surface";
+          monthBtn.setAttribute("aria-selected", "false");
+
+          const anchor = parseDateStr(state.weekAnchor);
+          const sunday = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - anchor.getDay());
+          const saturday = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + 6);
+          heading.textContent = `${SHORT_MONTHS[sunday.getMonth()]} ${sunday.getDate()} – ${SHORT_MONTHS[saturday.getMonth()]} ${saturday.getDate()}, ${saturday.getFullYear()}`;
+
+          const cells = [];
+          for (let i = 0; i < 7; i++) {
+            const cellDate = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + i);
+            const dateStr = formatDateStr(cellDate);
+            const isToday = dateStr === TODAY_STR;
+            const isSelected = dateStr === state.selectedDate;
+            const { dayEvents, dayTasks } = getItemsForDate(dateStr);
+
+            let containerCls = "min-h-[260px] p-2 rounded border text-left flex flex-col gap-2 transition-colors duration-state-change ease-state-change ";
+            containerCls += isSelected
+              ? "bg-light-surface-container-low border-light-primary ring-1 ring-light-primary"
+              : "bg-light-surface-container-lowest border-light-outline-variant hover:bg-light-surface-container-low";
+
+            const numCls = isToday
+              ? "inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-md tabular-nums"
+              : "font-mono text-mono-md text-light-on-surface tabular-nums";
+
+            const pills = [
+              ...dayEvents.map(ev => {
+                const m = MEMBERS[ev.member] || MEMBERS.family;
+                return `<div class="px-1.5 py-1 rounded-sm ${m.bgClass} ${m.textClass} text-label-sm font-label leading-tight">${ev.title}</div>`;
+              }),
+              ...dayTasks.map(tk => {
+                const m = MEMBERS[tk.member];
+                return `<div class="px-1.5 py-1 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface text-label-sm font-body leading-tight flex items-center gap-1"><span class="w-2 h-2 rounded-sm shrink-0 ${m.dotClass}"></span><span>${tk.title}</span></div>`;
+              })
+            ].join("");
+
+            cells.push(`
+              <button type="button" data-cal-day="${dateStr}" class="${containerCls}">
+                <div class="flex items-center justify-between w-full pb-1 border-b border-light-outline-variant">
+                  <span class="${numCls}">${cellDate.getDate()}</span>
+                </div>
+                <div class="flex flex-col gap-1.5 w-full">
+                  ${pills || '<span class="text-label-sm text-light-on-surface-variant">Clear</span>'}
+                </div>
+              </button>
+            `);
+          }
+          grid.innerHTML = cells.join("");
+        }
+
+        grid.querySelectorAll("[data-cal-day]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedDate = btn.getAttribute("data-cal-day");
+            renderAll();
+          });
+        });
+      }
+
+      function renderSelectedDayPanel() {
+        const titleEl = document.getElementById("selected-day-title");
+        const countEl = document.getElementById("selected-day-count");
+        const listEl = document.getElementById("selected-day-list");
+
+        titleEl.textContent = formatReadableDate(state.selectedDate);
+        const { dayEvents, dayTasks } = getItemsForDate(state.selectedDate);
+        const total = dayEvents.length + dayTasks.length;
+        countEl.textContent = `${total} ${total === 1 ? "item" : "items"}`;
+
+        if (total === 0) {
+          listEl.innerHTML = `
+            <div class="p-gutter-md rounded bg-light-surface-container-low border border-light-outline-variant text-center">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No events or chores scheduled for this day.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const eventRows = dayEvents.map(ev => {
+          const m = MEMBERS[ev.member] || MEMBERS.family;
+          return `
+            <div class="p-3 rounded border border-light-outline-variant bg-light-surface flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full ${m.dotClass} shrink-0" aria-hidden="true"></span>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${ev.title}</p>
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">${ev.time}${ev.note ? " · " + ev.note : ""}</p>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 ${m.bgClass} ${m.textClass}">${m.name}</span>
+            </div>
+          `;
+        });
+
+        const taskRows = dayTasks.map(tk => {
+          const m = MEMBERS[tk.member];
+          const badge = getDueBadge(tk);
+          return `
+            <div class="p-3 rounded border border-light-outline-variant bg-light-surface flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-sm ${m.dotClass} shrink-0" aria-hidden="true"></span>
+                <div>
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface ${tk.completed ? "line-through text-light-on-surface-variant" : ""}">${tk.title}</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Chore · ${m.name}</span>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 ${badge.classes}">${badge.label}</span>
+            </div>
+          `;
+        });
+
+        listEl.innerHTML = [...eventRows, ...taskRows].join("");
+      }
+
+      function renderChoresList() {
+        const listEl = document.getElementById("chores-list");
+        const badgeEl = document.getElementById("chores-due-badge");
+
+        const filteredTasks = state.tasks
+          .filter(t => state.selectedMember === "all" || t.member === state.selectedMember)
+          .slice()
+          .sort((a, b) => {
+            if (a.completed !== b.completed) return a.completed ? 1 : -1;
+            return a.dueDate.localeCompare(b.dueDate);
+          });
+
+        const dueCount = filteredTasks.filter(t => !t.completed && t.dueDate <= TODAY_STR).length;
+        badgeEl.textContent = `${dueCount} due`;
+
+        if (filteredTasks.length === 0) {
+          listEl.innerHTML = `<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">No chores assigned for this filter.</p>`;
+          return;
+        }
+
+        listEl.innerHTML = filteredTasks.map(tk => {
+          const m = MEMBERS[tk.member];
+          const badge = getDueBadge(tk);
+          return `
+            <label
+              data-component-id="checkbox-standard"
+              data-component-type="checkbox"
+              data-component-variant="${tk.completed ? "checked" : "standard"}"
+              class="flex items-center justify-between gap-3 p-3 rounded border border-light-outline-variant bg-light-surface cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <input
+                  type="checkbox"
+                  data-task-toggle="${tk.id}"
+                  ${tk.completed ? "checked" : ""}
+                  class="w-5 h-5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary shrink-0"
+                >
+                <div class="min-w-0">
+                  <p data-design-text-token="body-lg" class="font-body text-body-lg ${tk.completed ? "line-through text-light-on-surface-variant" : "text-light-on-surface"}">${tk.title}</p>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="inline-flex items-center gap-1 font-label text-label-sm ${m.textClass}">
+                      <span class="w-2 h-2 rounded-full ${m.dotClass}" aria-hidden="true"></span>
+                      <span data-design-text-token="label-sm">${m.name}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full font-label text-label-sm shrink-0 tabular-nums ${badge.classes}">${badge.label}</span>
+            </label>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-task-toggle]").forEach(cb => {
+          cb.addEventListener("change", () => {
+            const id = cb.getAttribute("data-task-toggle");
+            const task = state.tasks.find(t => t.id === id);
+            if (task) {
+              task.completed = cb.checked;
+              renderAll();
+            }
+          });
+        });
+      }
+
+      function renderParentModeUI() {
+        const icon = document.getElementById("parent-mode-icon");
+        const label = document.getElementById("parent-mode-label");
+        const btn = document.getElementById("parent-mode-btn");
+        if (state.parentUnlocked) {
+          icon.textContent = "lock_open";
+          label.textContent = "Parent Mode: Unlocked";
+          btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-secondary-container border border-light-secondary text-light-on-secondary-container font-label text-label-lg transition-colors duration-state-change ease-state-change";
+        } else {
+          icon.textContent = "lock";
+          label.textContent = "Parent Mode: Locked";
+          btn.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container";
+        }
+      }
+
+      function renderAll() {
+        renderParentModeUI();
+        renderMemberFilters();
+        renderCalendar();
+        renderSelectedDayPanel();
+        renderChoresList();
+      }
+
+      // Wire up controls
+      document.getElementById("view-month-btn").addEventListener("click", () => {
+        state.calendarView = "month";
+        renderCalendar();
+      });
+
+      document.getElementById("view-week-btn").addEventListener("click", () => {
+        state.calendarView = "week";
+        state.weekAnchor = state.selectedDate;
+        renderCalendar();
+      });
+
+      document.getElementById("cal-today-btn").addEventListener("click", () => {
+        state.selectedDate = TODAY_STR;
+        state.currentYear = 2026;
+        state.currentMonth = 11;
+        state.weekAnchor = TODAY_STR;
+        renderAll();
+      });
+
+      document.getElementById("cal-prev-btn").addEventListener("click", () => {
+        if (state.calendarView === "month") {
+          state.currentMonth--;
+          if (state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
+        } else {
+          const d = parseDateStr(state.weekAnchor);
+          d.setDate(d.getDate() - 7);
+          state.weekAnchor = formatDateStr(d);
+        }
+        renderCalendar();
+      });
+
+      document.getElementById("cal-next-btn").addEventListener("click", () => {
+        if (state.calendarView === "month") {
+          state.currentMonth++;
+          if (state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+        } else {
+          const d = parseDateStr(state.weekAnchor);
+          d.setDate(d.getDate() + 7);
+          state.weekAnchor = formatDateStr(d);
+        }
+        renderCalendar();
+      });
+
+      function openAdminAction(actionType) {
+        if (!state.parentUnlocked) {
+          state.pendingAction = actionType;
+          document.getElementById("pin-input").value = "";
+          document.getElementById("pin-error").classList.add("hidden");
+          document.getElementById("pin-modal").showModal();
+          return;
+        }
+        if (actionType === "task") {
+          document.getElementById("task-date-input").value = state.selectedDate;
+          document.getElementById("task-modal").showModal();
+        } else if (actionType === "event") {
+          document.getElementById("event-date-input").value = state.selectedDate;
+          document.getElementById("event-modal").showModal();
+        }
+      }
+
+      document.getElementById("parent-mode-btn").addEventListener("click", () => {
+        if (state.parentUnlocked) {
+          state.parentUnlocked = false;
+          renderParentModeUI();
+        } else {
+          state.pendingAction = null;
+          document.getElementById("pin-input").value = "";
+          document.getElementById("pin-error").classList.add("hidden");
+          document.getElementById("pin-modal").showModal();
+        }
+      });
+
+      document.getElementById("open-task-modal-btn").addEventListener("click", () => openAdminAction("task"));
+      document.getElementById("open-event-modal-btn").addEventListener("click", () => openAdminAction("event"));
+
+      document.querySelectorAll("[data-close-modal]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-close-modal");
+          document.getElementById(id).close();
+        });
+      });
+
+      document.getElementById("demo-pin-fill-btn").addEventListener("click", () => {
+        document.getElementById("pin-input").value = "1234";
+        document.getElementById("pin-error").classList.add("hidden");
+      });
+
+      document.getElementById("pin-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const val = document.getElementById("pin-input").value.trim();
+        if (val === "1234") {
+          state.parentUnlocked = true;
+          document.getElementById("pin-modal").close();
+          renderParentModeUI();
+          if (state.pendingAction) {
+            const act = state.pendingAction;
+            state.pendingAction = null;
+            openAdminAction(act);
+          }
+        } else {
+          document.getElementById("pin-error").classList.remove("hidden");
+        }
+      });
+
+      document.getElementById("task-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("task-title-input").value.trim();
+        const member = document.getElementById("task-member-select").value;
+        const dueDate = document.getElementById("task-date-input").value;
+        if (!title || !dueDate) return;
+        state.tasks.push({ id: "t" + Date.now(), title, member, dueDate, completed: false });
+        state.selectedDate = dueDate;
+        document.getElementById("task-title-input").value = "";
+        document.getElementById("task-modal").close();
+        renderAll();
+      });
+
+      document.getElementById("event-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("event-title-input").value.trim();
+        const date = document.getElementById("event-date-input").value;
+        const time = document.getElementById("event-time-input").value.trim() || "All Day";
+        const member = document.getElementById("event-member-select").value;
+        const note = document.getElementById("event-note-input").value.trim();
+        if (!title || !date) return;
+        state.events.push({ id: "e" + Date.now(), title, date, time, member, note });
+        state.selectedDate = date;
+        document.getElementById("event-title-input").value = "";
+        document.getElementById("event-note-input").value = "";
+        document.getElementById("event-modal").close();
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

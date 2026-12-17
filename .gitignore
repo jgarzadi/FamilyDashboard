@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-server/
+*.log
+
+# Env files: every variant except the template
+.env.*
+!.env.example
+*.local
+.env
+
+# SQLite rollback journal (the -wal and -shm files are already covered)
+data/*.db-journal
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+
+# stitch design files
+stitch-design/
