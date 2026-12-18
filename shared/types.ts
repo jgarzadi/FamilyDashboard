@@ -75,7 +75,6 @@ export interface CalendarEvent {
 
 export interface HouseholdSettings {
   householdName: string;
-  boardSubtitle: string;
   setupCompleted: boolean;
 }
 
@@ -99,7 +98,6 @@ export interface SetupChildInput {
 
 export interface SetupPayload {
   householdName: string;
-  boardSubtitle: string;
   parents: SetupParentInput[];
   children: SetupChildInput[];
 }

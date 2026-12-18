@@ -172,9 +172,6 @@ const translations = {
       s1Desc: "Este título aparece en la parte superior de la tablet de cocina y celulares.",
       householdNameLabel: "Nombre del tablero familiar",
       householdNamePlaceholder: "ej., Tablero Familia Garza",
-      boardSubtitleLabel: "Ubicación / etiqueta",
-      boardSubtitlePlaceholder: "ej., Tablet de Cocina",
-      defaultSubtitle: "Tablet de Cocina",
       errHouseholdRequired: "Por favor escribe un nombre para el tablero familiar.",
       s2Title: "Crea las cuentas de padres y códigos PIN",
       s2Desc:
@@ -415,9 +412,6 @@ const translations = {
       s1Desc: "This title appears at the top of your kitchen tablet and family phones.",
       householdNameLabel: "Household board name",
       householdNamePlaceholder: "e.g., Garza Family Board",
-      boardSubtitleLabel: "Board location / label",
-      boardSubtitlePlaceholder: "e.g., Kitchen Tablet",
-      defaultSubtitle: "Kitchen Tablet",
       errHouseholdRequired: "Please enter a name for your family board.",
       s2Title: "Create parent accounts & PIN codes",
       s2Desc:

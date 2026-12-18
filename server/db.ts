@@ -67,11 +67,12 @@ function migrateLegacySchemaIfNeeded(): void {
 
 migrateLegacySchemaIfNeeded();
 
+// Note: databases created before the board location was removed may still hold a
+// legacy `board_subtitle` column in `settings`. It is no longer read or written.
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (
     id INTEGER PRIMARY KEY CHECK (id = 1),
     household_name TEXT NOT NULL DEFAULT 'Family Board',
-    board_subtitle TEXT NOT NULL DEFAULT 'Kitchen Tablet',
     setup_completed INTEGER NOT NULL DEFAULT 0,
     updated_at TEXT NOT NULL
   );
@@ -120,8 +121,8 @@ function ensureSettingsRow(): void {
   const existing = db.prepare("SELECT id FROM settings WHERE id = 1").get();
   if (!existing) {
     db.prepare(
-      `INSERT INTO settings (id, household_name, board_subtitle, setup_completed, updated_at)
-       VALUES (1, 'Family Board', 'Kitchen Tablet', 0, ?)`,
+      `INSERT INTO settings (id, household_name, setup_completed, updated_at)
+       VALUES (1, 'Family Board', 0, ?)`,
     ).run(new Date().toISOString());
   }
 }
@@ -131,10 +132,9 @@ ensureSettingsRow();
 export function getSettings(): HouseholdSettings {
   ensureSettingsRow();
   const row = db
-    .prepare("SELECT household_name, board_subtitle, setup_completed FROM settings WHERE id = 1")
+    .prepare("SELECT household_name, setup_completed FROM settings WHERE id = 1")
     .get() as {
     household_name: string;
-    board_subtitle: string;
     setup_completed: number;
   };
 
@@ -146,7 +146,6 @@ export function getSettings(): HouseholdSettings {
 
   return {
     householdName: row.household_name,
-    boardSubtitle: row.board_subtitle,
     setupCompleted: row.setup_completed === 1 && parentCount > 0,
   };
 }

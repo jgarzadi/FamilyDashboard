@@ -18,17 +18,11 @@ setupRouter.post("/", (req, res) => {
 
   const householdName =
     typeof req.body?.householdName === "string" ? req.body.householdName.trim() : "";
-  const boardSubtitle =
-    typeof req.body?.boardSubtitle === "string" ? req.body.boardSubtitle.trim() : "";
   const rawParents = Array.isArray(req.body?.parents) ? req.body.parents : [];
   const rawChildren = Array.isArray(req.body?.children) ? req.body.children : [];
 
   if (!householdName || householdName.length > 60) {
     res.status(400).json({ error: "Household name is required (max 60 characters)." });
-    return;
-  }
-  if (boardSubtitle.length > 60) {
-    res.status(400).json({ error: "Board label must be 60 characters or fewer." });
     return;
   }
   if (rawParents.length < 1 || rawParents.length > MAX_PARENTS) {
@@ -106,9 +100,9 @@ setupRouter.post("/", (req, res) => {
 
     db.prepare(
       `UPDATE settings
-       SET household_name = ?, board_subtitle = ?, setup_completed = 1, updated_at = ?
+       SET household_name = ?, setup_completed = 1, updated_at = ?
        WHERE id = 1`,
-    ).run(householdName, boardSubtitle || "Kitchen Tablet", now);
+    ).run(householdName, now);
 
     db.exec("COMMIT");
   } catch (err) {

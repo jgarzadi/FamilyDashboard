@@ -21,7 +21,7 @@ interface AdminPageProps {
   onToggleTheme: () => void;
   onBackToBoard: () => void;
   onLockParentMode: () => void;
-  onUpdateSettings: (payload: { householdName: string; boardSubtitle: string }) => Promise<void>;
+  onUpdateSettings: (payload: { householdName: string }) => Promise<void>;
   onCreateMember: (payload: {
     name: string;
     role: MemberRole;
@@ -61,7 +61,6 @@ export function AdminPage({
 
   // Household form
   const [householdName, setHouseholdName] = useState(settings.householdName);
-  const [boardSubtitle, setBoardSubtitle] = useState(settings.boardSubtitle);
   const [householdSavedMsg, setHouseholdSavedMsg] = useState<string | null>(null);
   const [householdError, setHouseholdError] = useState<string | null>(null);
   const [savingHousehold, setSavingHousehold] = useState(false);
@@ -79,7 +78,6 @@ export function AdminPage({
 
   useEffect(() => {
     setHouseholdName(settings.householdName);
-    setBoardSubtitle(settings.boardSubtitle);
   }, [settings]);
 
   const pickUnusedColor = (): MemberColorKey => {
@@ -123,7 +121,6 @@ export function AdminPage({
     try {
       await onUpdateSettings({
         householdName: householdName.trim(),
-        boardSubtitle: boardSubtitle.trim() || t.wizard.defaultSubtitle,
       });
       setHouseholdSavedMsg(t.admin.householdSaved);
     } catch (err) {
@@ -714,23 +711,6 @@ export function AdminPage({
                   maxLength={60}
                   value={householdName}
                   onChange={(e) => setHouseholdName(e.target.value)}
-                  className="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="admin-board-subtitle"
-                  className="block font-label text-label-lg text-on-surface mb-1"
-                >
-                  {t.wizard.boardSubtitleLabel}
-                </label>
-                <input
-                  id="admin-board-subtitle"
-                  type="text"
-                  maxLength={60}
-                  value={boardSubtitle}
-                  onChange={(e) => setBoardSubtitle(e.target.value)}
                   className="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </div>

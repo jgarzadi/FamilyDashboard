@@ -302,7 +302,7 @@ export function useBoard() {
   );
 
   const updateSettings = useCallback(
-    async (payload: { householdName: string; boardSubtitle: string }) => {
+    async (payload: { householdName: string }) => {
       try {
         bumpAutoLock();
         const res = await api.updateSettings(payload, parentToken);

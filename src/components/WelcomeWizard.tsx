@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import {
   MEMBER_COLOR_PRESETS,
   type MemberColorKey,
@@ -29,14 +29,6 @@ export function WelcomeWizard({ theme, onToggleTheme, onComplete }: WelcomeWizar
 
   // Step 1: Household
   const [householdName, setHouseholdName] = useState("");
-  const [boardSubtitle, setBoardSubtitle] = useState(t.wizard.defaultSubtitle);
-  const [subtitleEdited, setSubtitleEdited] = useState(false);
-
-  useEffect(() => {
-    if (!subtitleEdited) {
-      setBoardSubtitle(t.wizard.defaultSubtitle);
-    }
-  }, [t.wizard.defaultSubtitle, subtitleEdited]);
 
   // Step 2: Parents (1 required, optional 2nd — max 2)
   const [parent1, setParent1] = useState<ParentDraft>({
@@ -164,7 +156,6 @@ export function WelcomeWizard({ theme, onToggleTheme, onComplete }: WelcomeWizar
     try {
       await onComplete({
         householdName: householdName.trim(),
-        boardSubtitle: boardSubtitle.trim() || t.wizard.defaultSubtitle,
         parents,
         children: finalChildren,
       });
@@ -325,27 +316,6 @@ export function WelcomeWizard({ theme, onToggleTheme, onComplete }: WelcomeWizar
                     }}
                     placeholder={t.wizard.householdNamePlaceholder}
                     className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-lg focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="wizard-board-subtitle"
-                    className="block font-label text-label-lg text-on-surface mb-1"
-                  >
-                    {t.wizard.boardSubtitleLabel}
-                  </label>
-                  <input
-                    id="wizard-board-subtitle"
-                    type="text"
-                    maxLength={60}
-                    value={boardSubtitle}
-                    onChange={(e) => {
-                      setBoardSubtitle(e.target.value);
-                      setSubtitleEdited(true);
-                    }}
-                    placeholder={t.wizard.boardSubtitlePlaceholder}
-                    className="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                   />
                 </div>
               </div>
@@ -686,7 +656,6 @@ export function WelcomeWizard({ theme, onToggleTheme, onComplete }: WelcomeWizar
                 </span>
                 <p className="font-title text-title-md text-on-surface">
                   {householdName.trim()}
-                  {boardSubtitle.trim() ? ` · ${boardSubtitle.trim()}` : ""}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
                   {[parent1, ...(hasSecondParent ? [parent2] : [])].map((p, idx) => (

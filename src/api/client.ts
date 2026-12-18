@@ -166,7 +166,7 @@ export const api = {
   },
 
   updateSettings(
-    payload: { householdName: string; boardSubtitle: string },
+    payload: { householdName: string },
     token: string | null,
   ): Promise<{ board: BoardSnapshot }> {
     return request("/api/settings", { method: "PUT", body: JSON.stringify(payload) }, token);

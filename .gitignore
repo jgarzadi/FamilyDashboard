@@ -2,6 +2,7 @@ node_modules/
 dist/
 dist-server/
 *.log
+.opencode
 
 # Env files: every variant except the template
 .env.*

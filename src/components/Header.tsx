@@ -46,7 +46,6 @@ export function Header({
           </h1>
           <p className="font-mono text-mono-md text-on-surface-variant tabular-nums">
             {formatHeaderDate(todayStr, lang)}
-            {settings.boardSubtitle ? ` · ${settings.boardSubtitle}` : ""}
           </p>
         </div>
       </div>
