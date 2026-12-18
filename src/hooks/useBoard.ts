@@ -148,10 +148,13 @@ export function useBoard() {
   const createTask = useCallback(
     async (payload: {
       title: string;
+      note: string;
       memberId: string;
       dueDate: string;
       recurrenceType: RecurrenceType;
       recurrenceDays: number[];
+      recurrenceEndDate: string | null;
+      recurrenceEndAfter: number | null;
     }) => {
       try {
         bumpAutoLock();
@@ -169,10 +172,13 @@ export function useBoard() {
       id: string,
       payload: {
         title: string;
+        note: string;
         memberId: string;
         dueDate: string;
         recurrenceType: RecurrenceType;
         recurrenceDays: number[];
+        recurrenceEndDate: string | null;
+        recurrenceEndAfter: number | null;
       },
     ) => {
       try {

@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { Router } from "express";
+import { normalizeNote } from "../../shared/types.js";
 import { requireParentAuth } from "../auth.js";
 import { db, getBoardSnapshot } from "../db.js";
 import { broadcastBoardUpdate } from "../sse.js";
@@ -18,7 +19,7 @@ eventsRouter.post("/", requireParentAuth, (req, res) => {
   const date = typeof req.body?.date === "string" ? req.body.date.trim() : "";
   const time = typeof req.body?.time === "string" && req.body.time.trim() ? req.body.time.trim() : "All Day";
   const memberId = typeof req.body?.memberId === "string" ? req.body.memberId.trim() : "family";
-  const note = typeof req.body?.note === "string" ? req.body.note.trim() : "";
+  const note = normalizeNote(req.body?.note);
 
   if (!title || !DATE_RE.test(date)) {
     res.status(400).json({ error: "Event title and valid date are required." });
@@ -53,7 +54,7 @@ eventsRouter.put("/:id", requireParentAuth, (req, res) => {
   const date = typeof req.body?.date === "string" ? req.body.date.trim() : "";
   const time = typeof req.body?.time === "string" && req.body.time.trim() ? req.body.time.trim() : "All Day";
   const memberId = typeof req.body?.memberId === "string" ? req.body.memberId.trim() : "family";
-  const note = typeof req.body?.note === "string" ? req.body.note.trim() : "";
+  const note = normalizeNote(req.body?.note);
 
   if (!title || !DATE_RE.test(date)) {
     res.status(400).json({ error: "Event title and valid date are required." });

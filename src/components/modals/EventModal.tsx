@@ -1,5 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
-import type { CalendarEvent, Member } from "../../../shared/types";
+import {
+  MAX_NOTE_LENGTH,
+  clampNote,
+  normalizeNote,
+  type CalendarEvent,
+  type Member,
+} from "../../../shared/types";
 import { useLanguage } from "../../i18n";
 import { ModalShell } from "./ModalShell";
 
@@ -67,7 +73,7 @@ export function EventModal({
         date,
         time: time.trim() || "All Day",
         memberId,
-        note: note.trim(),
+        note: normalizeNote(note),
       });
       onClose();
     } catch (err) {
@@ -161,23 +167,24 @@ export function EventModal({
               ))}
             </select>
           </div>
+        </div>
 
-          <div>
-            <label
-              htmlFor="event-note-input"
-              className="block font-label text-label-lg text-on-surface mb-1"
-            >
-              {t.eventModal.locationNote}
-            </label>
-            <input
-              id="event-note-input"
-              type="text"
-              placeholder={t.eventModal.locationPlaceholder}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              className="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
-            />
-          </div>
+        <div>
+          <label
+            htmlFor="event-note-input"
+            className="block font-label text-label-lg text-on-surface mb-1"
+          >
+            {t.eventModal.locationNote}
+          </label>
+          <textarea
+            id="event-note-input"
+            rows={4}
+            maxLength={MAX_NOTE_LENGTH}
+            placeholder={t.eventModal.locationPlaceholder}
+            value={note}
+            onChange={(e) => setNote(clampNote(e.target.value))}
+            className="w-full px-3 py-2 rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md resize-y focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+          />
         </div>
 
         {error && <p className="font-label text-label-sm text-error">{error}</p>}

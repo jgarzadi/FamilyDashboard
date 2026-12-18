@@ -6,9 +6,10 @@ A local-first family calendar and chore command center built from the Hearthboar
 
 ## Features
 - **Interactive Family Calendar** with Month & Week views, color-coded member filters, and live midnight rollover.
-- **Chores & Recurring Tasks** supporting One-time, Daily, Weekdays (Mon–Fri), and Weekly (pick specific days) chores with per-day completion tracking.
+- **Chores & Recurring Tasks** supporting One-time, Daily, Weekdays (Mon–Fri), Weekly (pick specific days), and Monthly chores with per-day completion tracking, plus an optional end date or number of times for any repeating chore.
 - **Welcome Setup Wizard** on first launch for parents to name the household, create 1 or 2 parents with individual 4-digit PIN codes, and add child members.
 - **Dedicated Parent Admin Page** where unlocked parents can add, edit, or remove children and up to 2 parents (including updating each parent's individual PIN code) and customize household board details.
+- **Notes on Chores and Events** with up to four lines each, shown on the board with line breaks kept.
 - **Parent Admin Mode** protected by each parent's hashed 4-digit PIN for creating, editing, and deleting tasks, events, and family members—while kids can check off chores freely without unlocking.
 - **Bilingual (`ES | EN`)** with Spanish as the default language and one-tap switching between Spanish and English.
 - **Light & Dark Mode** using the Hearthboard design system palettes, with bundled offline fonts and icons.

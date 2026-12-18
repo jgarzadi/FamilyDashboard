@@ -69,6 +69,25 @@ migrateLegacySchemaIfNeeded();
 
 // Note: databases created before the board location was removed may still hold a
 // legacy `board_subtitle` column in `settings`. It is no longer read or written.
+// Shared by fresh databases and by the tasks-table migration below so the two never drift apart.
+function createTasksTableSql(tableName: string): string {
+  return `
+    CREATE TABLE IF NOT EXISTS ${tableName} (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      note TEXT NOT NULL DEFAULT '',
+      member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+      due_date TEXT NOT NULL,
+      recurrence_type TEXT NOT NULL DEFAULT 'none' CHECK (recurrence_type IN ('none', 'daily', 'weekdays', 'weekly', 'monthly')),
+      recurrence_days TEXT NOT NULL DEFAULT '[]',
+      recurrence_end_date TEXT,
+      recurrence_end_after INTEGER,
+      completed INTEGER NOT NULL DEFAULT 0,
+      completed_at TEXT,
+      created_at TEXT NOT NULL
+    );`;
+}
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS settings (
     id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -87,17 +106,7 @@ db.exec(`
     sort_order INTEGER NOT NULL DEFAULT 0
   );
 
-  CREATE TABLE IF NOT EXISTS tasks (
-    id TEXT PRIMARY KEY,
-    title TEXT NOT NULL,
-    member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
-    due_date TEXT NOT NULL,
-    recurrence_type TEXT NOT NULL DEFAULT 'none' CHECK (recurrence_type IN ('none', 'daily', 'weekdays', 'weekly')),
-    recurrence_days TEXT NOT NULL DEFAULT '[]',
-    completed INTEGER NOT NULL DEFAULT 0,
-    completed_at TEXT,
-    created_at TEXT NOT NULL
-  );
+  ${createTasksTableSql("tasks")}
 
   CREATE TABLE IF NOT EXISTS task_completions (
     task_id TEXT NOT NULL REFERENCES tasks(id) ON DELETE CASCADE,
@@ -116,6 +125,44 @@ db.exec(`
     created_at TEXT NOT NULL
   );
 `);
+
+// Brings the tasks table up to date, whatever its age, while keeping every existing task:
+// 1. Tables from before "monthly" repeats only allow the original repeat types. That limit is
+//    a CHECK constraint baked into the table, which SQLite cannot alter in place, so the table
+//    is rebuilt once and the "ends on / ends after" columns are added with it.
+// 2. Tables that already have those columns may still lack the task note, which is simply added.
+function migrateTasksIfNeeded(): void {
+  const taskCols = db.prepare("PRAGMA table_info(tasks)").all() as Array<{ name: string }>;
+  const hasColumn = (name: string) => taskCols.some((c) => c.name === name);
+
+  if (hasColumn("recurrence_end_date")) {
+    if (!hasColumn("note")) {
+      db.exec("ALTER TABLE tasks ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+    }
+    return;
+  }
+
+  db.exec("PRAGMA foreign_keys = OFF");
+  db.exec("BEGIN");
+  try {
+    db.exec(createTasksTableSql("tasks_new"));
+    db.exec(
+      `INSERT INTO tasks_new (id, title, member_id, due_date, recurrence_type, recurrence_days, completed, completed_at, created_at)
+       SELECT id, title, member_id, due_date, recurrence_type, recurrence_days, completed, completed_at, created_at
+       FROM tasks`,
+    );
+    db.exec("DROP TABLE tasks");
+    db.exec("ALTER TABLE tasks_new RENAME TO tasks");
+    db.exec("COMMIT");
+  } catch (err) {
+    db.exec("ROLLBACK");
+    db.exec("PRAGMA foreign_keys = ON");
+    throw err;
+  }
+  db.exec("PRAGMA foreign_keys = ON");
+}
+
+migrateTasksIfNeeded();
 
 function ensureSettingsRow(): void {
   const existing = db.prepare("SELECT id FROM settings WHERE id = 1").get();
@@ -208,16 +255,19 @@ export function getMembers(): Member[] {
 export function getTasks(): Task[] {
   const taskRows = db
     .prepare(
-      `SELECT id, title, member_id, due_date, recurrence_type, recurrence_days, completed, completed_at, created_at
+      `SELECT id, title, note, member_id, due_date, recurrence_type, recurrence_days, recurrence_end_date, recurrence_end_after, completed, completed_at, created_at
        FROM tasks ORDER BY due_date ASC, created_at ASC`,
     )
     .all() as Array<{
     id: string;
     title: string;
+    note: string;
     member_id: string;
     due_date: string;
     recurrence_type: RecurrenceType;
     recurrence_days: string;
+    recurrence_end_date: string | null;
+    recurrence_end_after: number | null;
     completed: number;
     completed_at: string | null;
     created_at: string;
@@ -247,10 +297,13 @@ export function getTasks(): Task[] {
     return {
       id: r.id,
       title: r.title,
+      note: r.note,
       memberId: r.member_id,
       dueDate: r.due_date,
       recurrenceType: r.recurrence_type,
       recurrenceDays,
+      recurrenceEndDate: r.recurrence_end_date,
+      recurrenceEndAfter: r.recurrence_end_after,
       completed: r.completed === 1,
       completedAt: r.completed_at,
       completedDates: completionsByTask.get(r.id) ?? [],

@@ -74,10 +74,13 @@ export const api = {
   createTask(
     payload: {
       title: string;
+      note: string;
       memberId: string;
       dueDate: string;
       recurrenceType: RecurrenceType;
       recurrenceDays: number[];
+      recurrenceEndDate: string | null;
+      recurrenceEndAfter: number | null;
     },
     token: string | null,
   ): Promise<{ id: string; board: BoardSnapshot }> {
@@ -88,10 +91,13 @@ export const api = {
     id: string,
     payload: {
       title: string;
+      note: string;
       memberId: string;
       dueDate: string;
       recurrenceType: RecurrenceType;
       recurrenceDays: number[];
+      recurrenceEndDate: string | null;
+      recurrenceEndAfter: number | null;
     },
     token: string | null,
   ): Promise<{ board: BoardSnapshot }> {

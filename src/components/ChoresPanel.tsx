@@ -104,18 +104,19 @@ export function ChoresPanel({
             const colors = getMemberColorStyle(member ? member.colorKey : "slate");
             const badge = getDueBadge(occ, todayStr, t, lang);
             const recurrenceLabel = formatRecurrenceLabel(occ.task, t, lang);
+            const rowAlign = occ.task.note ? "items-start" : "items-center";
 
             return (
               <div
                 key={occ.task.id}
-                className="flex items-center justify-between gap-3 p-3 rounded border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors duration-100 ease-out"
+                className={`flex ${rowAlign} justify-between gap-3 p-3 rounded border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors duration-100 ease-out`}
               >
-                <label className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
+                <label className={`flex ${rowAlign} gap-3 min-w-0 flex-1 cursor-pointer`}>
                   <input
                     type="checkbox"
                     checked={occ.completed}
                     onChange={() => onToggleTask(occ.task.id, occ.occurrenceDate)}
-                    className="hb-checkbox"
+                    className={`hb-checkbox${occ.task.note ? " mt-px" : ""}`}
                   />
                   <div className="min-w-0">
                     <p
@@ -147,6 +148,11 @@ export function ChoresPanel({
                         </span>
                       )}
                     </div>
+                    {occ.task.note && (
+                      <p className="font-body text-body-md text-on-surface-variant whitespace-pre-line break-words mt-1">
+                        {occ.task.note}
+                      </p>
+                    )}
                   </div>
                 </label>
 

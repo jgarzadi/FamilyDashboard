@@ -97,15 +97,17 @@ export function SelectedDayPanel({
               const colors = getMemberColorStyle(member ? member.colorKey : "family");
               const memberLabel = member ? member.name : t.common.allFamily;
               const displayTime = ev.time === "All Day" ? t.common.allDay : ev.time;
+              // With a note the card grows tall: keep the dot and badge level with the title.
+              const rowAlign = ev.note ? "items-start" : "items-center";
 
               return (
                 <div
                   key={ev.id}
-                  className="p-3 rounded border border-outline-variant bg-surface flex items-center justify-between gap-3"
+                  className={`p-3 rounded border border-outline-variant bg-surface flex ${rowAlign} justify-between gap-3`}
                 >
-                  <div className="flex items-center gap-2.5 min-w-0">
+                  <div className={`flex ${rowAlign} gap-2.5 min-w-0`}>
                     <span
-                      className="w-3 h-3 rounded-full shrink-0"
+                      className={`w-3 h-3 rounded-full shrink-0${ev.note ? " mt-[5px]" : ""}`}
                       style={colors.dotStyle}
                       aria-hidden="true"
                     />
@@ -115,8 +117,12 @@ export function SelectedDayPanel({
                       </p>
                       <p className="font-mono text-mono-md text-on-surface-variant tabular-nums truncate">
                         {displayTime}
-                        {ev.note ? ` · ${ev.note}` : ""}
                       </p>
+                      {ev.note && (
+                        <p className="font-body text-body-md text-on-surface-variant whitespace-pre-line break-words">
+                          {ev.note}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -164,18 +170,19 @@ export function SelectedDayPanel({
               const colors = getMemberColorStyle(member ? member.colorKey : "slate");
               const badge = getDueBadge(occ, todayStr, t, lang);
               const recurrenceLabel = formatRecurrenceLabel(occ.task, t, lang);
+              const rowAlign = occ.task.note ? "items-start" : "items-center";
 
               return (
                 <div
                   key={`${occ.task.id}-${occ.occurrenceDate}`}
-                  className="p-3 rounded border border-outline-variant bg-surface flex items-center justify-between gap-3"
+                  className={`p-3 rounded border border-outline-variant bg-surface flex ${rowAlign} justify-between gap-3`}
                 >
-                  <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                  <label className={`flex ${rowAlign} gap-2.5 min-w-0 flex-1 cursor-pointer`}>
                     <input
                       type="checkbox"
                       checked={occ.completed}
                       onChange={() => onToggleTask(occ.task.id, occ.occurrenceDate)}
-                      className="hb-checkbox"
+                      className={`hb-checkbox${occ.task.note ? " mt-px" : ""}`}
                     />
                     <div className="min-w-0">
                       <p
@@ -204,6 +211,11 @@ export function SelectedDayPanel({
                           </span>
                         )}
                       </div>
+                      {occ.task.note && (
+                        <p className="font-body text-body-md text-on-surface-variant whitespace-pre-line break-words mt-1">
+                          {occ.task.note}
+                        </p>
+                      )}
                     </div>
                   </label>
 
